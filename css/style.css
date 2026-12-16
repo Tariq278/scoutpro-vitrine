@@ -1,0 +1,375 @@
+/* ==========================================================
+   ScoutPro – site vitrine (TP M2 STAPS MOS, communication digitale)
+   Feuille de style unique, partagée par toutes les pages.
+   Direction artistique reprise de l'application scoutpro.fr :
+   fond noir-vert, grille discrète, vert #27AE60 en dégradé,
+   police système (SF Pro / Segoe UI / Roboto), boutons « pilule ».
+   ========================================================== */
+
+:root {
+  --fond: #050a07;
+  --fond-carte: rgba(255, 255, 255, 0.04);
+  --ligne: rgba(255, 255, 255, 0.1);
+  --ligne-forte: rgba(255, 255, 255, 0.2);
+  --texte: #ffffff;
+  --texte-doux: rgba(255, 255, 255, 0.68);
+  --texte-pale: rgba(255, 255, 255, 0.45);
+  --vert: #27ae60;
+  --vert-fonce: #1e8449;
+  --vert-clair: #6ee7a0;
+  --degrade: linear-gradient(135deg, #1e8449, #27ae60);
+  --degrade-texte: linear-gradient(120deg, #27ae60, #6ee7a0);
+  --rayon: 24px;
+  --largeur: 1120px;
+  --police: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--police);
+  color: var(--texte);
+  font-size: 17px;
+  line-height: 1.6;
+  background-color: var(--fond);
+  /* halo vert + grille fine, comme sur l'application */
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(39, 174, 96, 0.16), transparent 70%),
+    linear-gradient(rgba(39, 174, 96, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(39, 174, 96, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--vert-clair); }
+a:hover { color: #a7f3c9; }
+
+h1, h2, h3 { font-weight: 700; color: var(--texte); }
+h1 { font-size: clamp(2.6rem, 7vw, 4.55rem); line-height: 1.05; letter-spacing: -1.5px; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.6rem); line-height: 1.1; letter-spacing: -1px; margin-bottom: 18px; }
+h3 { font-size: 1.15rem; letter-spacing: -0.2px; margin-bottom: 8px; }
+
+/* Deuxième ligne des titres en dégradé vert */
+.accent {
+  background: var(--degrade-texte);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+p + p { margin-top: 12px; }
+
+.conteneur { width: 100%; max-width: var(--largeur); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- En-tête et menu ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 10, 7, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ligne);
+}
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texte);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: -0.3px;
+}
+.logo svg { width: 22px; height: 22px; }
+.logo:hover { color: var(--texte); }
+
+.menu-case { display: none; }
+.menu-bouton { display: none; cursor: pointer; padding: 8px; }
+.menu-bouton span { display: block; width: 22px; height: 2px; background: var(--texte); margin: 5px 0; border-radius: 2px; }
+
+.menu ul { display: flex; flex-wrap: wrap; gap: 2px; list-style: none; }
+.menu a {
+  display: block;
+  padding: 8px 13px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  color: var(--texte-doux);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.menu a:hover { color: var(--texte); border-color: var(--ligne-forte); }
+.menu a.actif { color: var(--texte); border-color: var(--ligne-forte); background: rgba(255, 255, 255, 0.06); }
+
+/* ---------- Petit titre au-dessus des sections ---------- */
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--vert);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.etiquette::before { content: ""; width: 32px; height: 1px; background: var(--vert); }
+
+/* ---------- Bandeau d'ouverture ---------- */
+.bandeau { padding: 96px 0 72px; }
+.bandeau-accueil { padding-top: 110px; }
+.bandeau-accueil .conteneur { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.sous-titre { color: var(--texte-doux); font-size: 1.3rem; line-height: 1.6; max-width: 620px; margin-top: 26px; }
+
+/* ---------- Sections ---------- */
+.section { padding: 88px 0; }
+.section-claire { border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); background: rgba(255, 255, 255, 0.015); }
+.intro { color: var(--texte-doux); max-width: 720px; margin-bottom: 30px; font-size: 1.08rem; }
+.centre { text-align: center; }
+.centre .intro { margin-left: auto; margin-right: auto; }
+
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grille-2 { grid-template-columns: repeat(2, 1fr); }
+.grille-4 { grid-template-columns: repeat(4, 1fr); }
+
+.carte {
+  background: var(--fond-carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: 32px 28px;
+}
+.carte p, .carte li { color: var(--texte-doux); }
+.carte .numero {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+  background: var(--degrade-texte);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.photo {
+  border-radius: var(--rayon);
+  border: 1px solid var(--ligne);
+  width: 100%;
+  object-fit: cover;
+  box-shadow: 0 24px 80px rgba(39, 174, 96, 0.12);
+}
+.photo-haute { height: 420px; }
+figure figcaption { color: var(--texte-pale); font-size: 0.82rem; margin-top: 10px; }
+
+/* ---------- Listes à coches ---------- */
+.liste { list-style: none; margin-top: 12px; }
+.liste li { position: relative; padding: 6px 0 6px 28px; color: var(--texte-doux); }
+.liste li::before { content: "✓"; position: absolute; left: 0; top: 6px; color: var(--vert); font-weight: 700; }
+.liste strong { color: var(--texte); }
+
+/* ---------- Boutons pilule ---------- */
+.boutons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.bouton {
+  display: inline-block;
+  background: var(--degrade);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 40px rgba(39, 174, 96, 0.35);
+}
+.bouton:hover { color: #ffffff; box-shadow: 0 10px 48px rgba(39, 174, 96, 0.55); }
+.bouton-contour { background: transparent; border-color: var(--ligne-forte); box-shadow: none; }
+.bouton-contour:hover { background: rgba(255, 255, 255, 0.06); box-shadow: none; }
+.bouton-grand { font-size: 1.05rem; padding: 18px 34px; }
+.bouton-large { display: block; text-align: center; }
+
+/* ---------- Chiffres clés ---------- */
+.chiffres { display: flex; flex-wrap: wrap; gap: 56px; margin-top: 40px; }
+.chiffre strong {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  background: var(--degrade-texte);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.chiffre span { color: var(--texte-pale); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; }
+
+/* ---------- Tableaux ---------- */
+.tableau-scroll { overflow-x: auto; margin-top: 20px; border: 1px solid var(--ligne); border-radius: 20px; background: var(--fond-carte); }
+.tableau { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
+.tableau th, .tableau td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--ligne); }
+.tableau th { color: var(--vert); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
+.tableau td { color: var(--texte-doux); }
+.tableau tr:last-child td { border-bottom: none; }
+.tableau td strong { color: var(--texte); }
+
+/* ---------- Offres ---------- */
+.offre { display: flex; flex-direction: column; position: relative; }
+.offre .nom-offre { color: var(--vert); font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.offre .prix { font-size: 2.4rem; font-weight: 700; letter-spacing: -1px; margin: 14px 0 10px; }
+.offre .prix small { font-size: 0.9rem; color: var(--texte-pale); font-weight: 400; letter-spacing: 0; }
+.offre .liste { flex: 1; margin-bottom: 24px; }
+.offre .boutons { margin-top: 0; }
+.offre-phare { border-color: rgba(39, 174, 96, 0.6); background: rgba(39, 174, 96, 0.07); box-shadow: 0 0 60px rgba(39, 174, 96, 0.12); }
+.badge {
+  position: absolute;
+  top: -12px;
+  right: 22px;
+  background: var(--degrade);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.badge-statique { position: static; display: inline-block; margin-bottom: 12px; }
+.note-offres { color: var(--texte-pale); font-size: 0.9rem; text-align: center; margin-top: 30px; }
+
+/* ---------- Encadrés ---------- */
+.encadre {
+  background: rgba(39, 174, 96, 0.07);
+  border: 1px solid rgba(39, 174, 96, 0.45);
+  border-radius: var(--rayon);
+  padding: 30px 32px;
+  margin-top: 36px;
+}
+.encadre p { color: var(--texte-doux); }
+.encadre-neutre { background: var(--fond-carte); border-color: var(--ligne); }
+
+/* ---------- Sommaire de la page Informations ---------- */
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; list-style: none; }
+.sommaire a {
+  display: block;
+  padding: 8px 14px;
+  border: 1px solid var(--ligne-forte);
+  border-radius: 100px;
+  color: var(--texte-doux);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+.sommaire a:hover { border-color: var(--vert); color: var(--texte); }
+.rubrique { scroll-margin-top: 96px; }
+.rubrique h2 .num { color: var(--vert); margin-right: 10px; }
+
+/* ---------- FAQ ---------- */
+.faq details {
+  background: var(--fond-carte);
+  border: 1px solid var(--ligne);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq summary::marker { color: var(--vert); }
+.faq details p { color: var(--texte-doux); margin-top: 10px; }
+
+/* ---------- Formulaire Google intégré ---------- */
+.cadre-formulaire {
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: #ffffff;
+  margin-top: 28px;
+}
+
+/* ---------- Pied de page ---------- */
+.pied { border-top: 1px solid var(--ligne); padding: 36px 0; color: var(--texte-pale); font-size: 0.88rem; text-align: center; }
+.pied p + p { margin-top: 6px; }
+.pied a { color: var(--texte-doux); }
+
+/* ---------- Espacements utilitaires ---------- */
+.espace-haut { margin-top: 36px; }
+.espace-haut-petit { margin-top: 20px; }
+
+/* ---------- Adaptatif (tablette et smartphone) ---------- */
+@media (max-width: 1020px) {
+  .grille-4 { grid-template-columns: repeat(2, 1fr); }
+  .menu-bouton { display: block; }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--fond);
+    border-bottom: 1px solid var(--ligne);
+    padding: 12px 24px 20px;
+  }
+  .menu ul { flex-direction: column; }
+  .menu-case:checked ~ .menu { display: block; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; background-attachment: scroll; }
+  .bandeau, .bandeau-accueil { padding: 60px 0 44px; }
+  .bandeau-accueil .conteneur,
+  .deux-colonnes,
+  .grille,
+  .grille-2,
+  .grille-4 { grid-template-columns: 1fr; }
+  .section { padding: 56px 0; }
+  .sous-titre { font-size: 1.12rem; }
+  .chiffres { gap: 32px; }
+  .photo-haute { height: 260px; }
+  .cadre-formulaire { height: 1100px; }
+  .offre { margin-top: 10px; }
+}
+
+.centre .boutons { justify-content: center; }
+.centre .sous-titre { margin-left: auto; margin-right: auto; }
+.offre .bouton-large { flex: 1; padding: 14px 16px; font-size: 0.95rem; white-space: nowrap; }
+
+/* ---------- Mise en page centrée (demande du 16/12) ----------
+   Titres, intros, cartes, boutons et chiffres sont centrés.
+   Les listes, les tableaux et les réponses de la FAQ restent
+   alignés à gauche pour rester lisibles. */
+.bandeau, .section { text-align: center; }
+.sous-titre, .intro { margin-left: auto; margin-right: auto; }
+.boutons, .chiffres { justify-content: center; }
+.carte { text-align: center; }
+.liste { display: inline-block; text-align: left; }
+.offre { text-align: left; }
+.offre .liste { display: block; }
+.tableau-scroll, .faq details, .encadre p { text-align: left; }
+.encadre { text-align: center; }
+.sommaire { justify-content: center; }
+.carte { position: relative; }
+.carte:not(.offre) .badge { position: static; display: inline-block; margin-bottom: 14px; }
+
+/* ---------- Apparition au défilement (activée par js/animations.js) ---------- */
+.anim .apparition {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.anim .apparition.visible { opacity: 1; transform: none; }
+.anim .delai-1 { transition-delay: 0.1s; }
+.anim .delai-2 { transition-delay: 0.22s; }
+.anim .delai-3 { transition-delay: 0.34s; }
+.anim .delai-4 { transition-delay: 0.46s; }
+.anim .delai-5 { transition-delay: 0.58s; }
+.carte { transition: border-color 0.3s, background-color 0.3s; }
+.carte:hover { border-color: rgba(39, 174, 96, 0.45); }
